@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -124,7 +124,10 @@ export default function ConsentPage() {
       <KioskHeader
         title={t(lang, "yourConsent")}
         subtitle="Your Consent"
-        onBack={() => router.push("/patient/consent")}
+        onBack={() => {
+          stop();
+          router.push("/patient");
+        }}
         progress={15}
         stepLabel="2 / 7"
         rightSlot={

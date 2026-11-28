@@ -9,6 +9,16 @@ import { sql } from "drizzle-orm";
 export const dynamic = "force-dynamic";
 
 async function buildQueuePayload() {
+  if (!process.env.DATABASE_URL) {
+    return {
+      stats: { total: 0, waiting: 0, calling: 0, inConsultation: 0, done: 0 },
+      active: [],
+      done: [],
+      dbConfigured: false,
+      timestamp: Date.now(),
+    };
+  }
+
   const rows = await db
     .select()
     .from(queueEntries)

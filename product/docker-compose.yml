@@ -1,4 +1,3 @@
-version: "3.9"
 # ClinIQ — Docker Compose for local self-hosting.
 # Production deployment is Cloudflare Workers (npm run deploy).
 #

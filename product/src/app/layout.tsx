@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "ClinIQ — AI Clinical History Kiosk",
-    description: "AI voice agent takes patient history in 13 Indian languages before doctor consultation.",
+    description: "AI voice agent takes patient history in 23 Indian languages before doctor consultation.",
     url: "https://app.ClinIQ.mayankcodes.dev",
     siteName: "ClinIQ",
     type: "website",

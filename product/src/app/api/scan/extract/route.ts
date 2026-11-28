@@ -6,6 +6,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
+import { fixOcrDosage } from "@/lib/ocrUtils";
 
 // Lazy — created on first request so build-time import never fails
 let _ai: GoogleGenAI | null = null;
@@ -150,14 +151,6 @@ Return ONLY valid JSON with this exact schema:
   "confidence": "high|medium|low"
 }`,
 };
-
-// Helper function to fix common OCR errors in dosages (e.g. "5OOmg" -> "500mg")
-function fixOcrDosage(dose: string): string {
-  if (!dose) return dose;
-  return dose
-    .replace(/(\\d)[Oo]+/g, (match) => match.replace(/[Oo]/g, "0"))
-    .replace(/^[Oo]+(\\d)/, (match) => match.replace(/[Oo]/g, "0"));
-}
 
 // -- Resilient JSON parser -----------------------------------------------------------
 function parseModelJson(raw: string): any {

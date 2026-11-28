@@ -1,0 +1,14 @@
+node_modules
+.next
+.open-next
+.wrangler
+.git
+.ai
+.env
+.env.local
+.env.*.local
+!.env.example
+*.tsbuildinfo
+npm-debug.log*
+desktop.ini
+medikiosk_engineering_plan.md
