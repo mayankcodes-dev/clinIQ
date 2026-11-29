@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/cliniq-logo.svg",
+        url: "/icons/icon-512.png",
         width: 512,
         height: 512,
         alt: "ClinIQ Logo",
@@ -54,9 +54,13 @@ export const metadata: Metadata = {
     ],
   },
   icons: {
-    icon: "/cliniq-logo.svg",
-    shortcut: "/cliniq-logo.svg",
-    apple: "/cliniq-logo.svg",
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/cliniq-logo.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/icons/icon-192.png",
+    apple: "/icons/apple-touch-icon.png",
   },
 };
 
@@ -77,7 +81,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${notoDevanagari.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" type="image/svg+xml" href="/cliniq-logo.svg" />
-        <link rel="apple-touch-icon" href="/cliniq-logo.svg" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body className="bg-white antialiased">

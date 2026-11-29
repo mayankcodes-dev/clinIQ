@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.mayankcodes.cliniq",
+      "sha256_cert_fingerprints": [
+        "80:27:B9:A7:D4:31:CD:95:ED:26:17:E3:C9:3A:96:CD:DC:F9:08:A4:3E:78:CD:F5:FD:4B:E1:F4:C5:E9:F6:4C"
+      ]
+    }
+  }
+]
