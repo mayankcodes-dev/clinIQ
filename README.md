@@ -40,7 +40,8 @@ ClinIQ is a **pre-consultation intake platform** deployed as a kiosk at hospital
 - Full intake conducted via text-to-speech across **23 UI languages**:
   - **Tier 1 (12):** Hindi · English · Bengali · Tamil · Telugu · Marathi · Gujarati · Kannada · Malayalam · Punjabi · Odia · Assamese
   - **Tier 2 (11):** Urdu · Sanskrit · Maithili · Nepali · Konkani · Dogri · Manipuri · Bodo · Santali · Kashmiri · Sindhi
-- **Voice (ASR + TTS):** Bhashini Dhruva covers all 22 official Indian scheduled languages; ElevenLabs used for first-attempt premium voice (auto-falls back to Bhashini on 402)
+- **Voice (ASR + TTS):** WisperFlow 
+<!--Bhashini Dhruva covers all 22 official Indian scheduled languages; ElevenLabs used for first-attempt premium voice (auto-falls back to Bhashini on 402)-->
 - Quick-tap chip answers for semi-literate patients — no typing, no spelling
 
 ### 🧠 Adaptive AI Interview Engine
