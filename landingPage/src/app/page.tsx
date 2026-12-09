@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowUpRight, Download } from "lucide-react";
+import { DemoSection } from "@/components/DemoSection";
 import { StackingFeatures } from "@/components/StackingFeatures";
 import { HowItWorks } from "@/components/HowItWorks";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FooterScrollWrapper } from "@/components/FooterScrollWrapper";
 
-const APP_URL  = process.env.NEXT_PUBLIC_APP_URL ?? "https://app.cliniq.mayankcodes.dev";
-const DEMO_URL = "mailto:admin@mayankcodes.dev";
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://app.cliniq.mayankcodes.dev";
+const APK_URL = process.env.NEXT_PUBLIC_APK_URL ?? "https://github.com/mayankcodes-dev/clinIQ/releases/download/v1.0.0/app-release-signed.apk";
 
 // ── Languages ──────────────────────────────────────────────────────────────────
 const LANGUAGES = [
@@ -38,9 +40,10 @@ const LANGUAGES = [
 // ── Page content (everything above footer) ─────────────────────────────────────
 function PageContent({ menuOpen, setMenuOpen }: { menuOpen: boolean; setMenuOpen: (v: boolean) => void }) {
   const navLinks = [
+    ["Demo",         "#demo"],
+    ["How It Works", "#how-it-works"],
     ["Features",     "#features"],
     ["Languages",    "#languages"],
-    ["How It Works", "#how-it-works"],
     ["Pilot",        "#pilot"],
   ];
 
@@ -83,11 +86,22 @@ function PageContent({ menuOpen, setMenuOpen }: { menuOpen: boolean; setMenuOpen
             and delivers a full clinical summary before the consultation begins.
           </p>
           <div className="hero-actions">
-            <a href="#pilot" className="btn-primary-pill" style={{ minHeight:50, padding:"0 32px", fontSize:14 }}>
-              Start Pilot Trial ↗
+            <a
+              href={APP_URL}
+              className="btn-primary-pill"
+              style={{ minHeight:50, padding:"0 30px", fontSize:14 }}
+            >
+              Open Web App
+              <ArrowUpRight size={16} strokeWidth={2.25} aria-hidden="true" />
             </a>
-            <a href={DEMO_URL} className="btn-glass-pill" style={{ minHeight:50, padding:"0 26px", fontSize:14 }}>
-              Book a Demo
+            <a
+              href={APK_URL}
+              download="ClinIQ-v1.0.0.apk"
+              className="btn-glass-pill"
+              style={{ minHeight:50, padding:"0 26px", fontSize:14 }}
+            >
+              <Download size={16} strokeWidth={2.25} aria-hidden="true" />
+              Download App (APK)
             </a>
           </div>
         </div>
@@ -98,6 +112,9 @@ function PageContent({ menuOpen, setMenuOpen }: { menuOpen: boolean; setMenuOpen
           </svg>
         </div>
       </section>
+
+      {/* ── DEMO VIDEO ── */}
+      <DemoSection />
 
       {/* ── HOW IT WORKS ── */}
       <HowItWorks />
